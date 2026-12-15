@@ -1,0 +1,6 @@
+# Only the settings KeyNest needs. Never run `supabase config push` or `db push`
+# from this folder: your existing project settings and tables must stay as they are.
+project_id = "keynest"
+
+[functions.keynest-update-password]
+verify_jwt = true

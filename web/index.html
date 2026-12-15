@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self'; connect-src __SUPABASE_URL__; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#17365D">
+  <title>KeyNest</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><p class="boot">KeyNest needs JavaScript.</p></noscript>
+  <p id="boot" class="boot">Loading…</p>
+
+  <!-- Sign in -->
+  <main id="login-view" class="login" hidden>
+    <section class="card login-card">
+      <img src="logo.svg" alt="" width="56" height="56">
+      <h1>KeyNest</h1>
+      <p class="muted">Sign in with your Personal Apps Cloud account.</p>
+      <div id="login-message" class="message" role="alert" hidden></div>
+      <form id="login-form" method="post">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label>
+        <div class="field">
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button type="button" class="toggle" data-toggle="password" aria-pressed="false">Show</button>
+        </div>
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Signed in -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <a class="brand" href="#dashboard"><img src="logo.svg" alt="" width="32" height="32">KeyNest</a>
+      <nav aria-label="Main">
+        <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+        <a href="#password" data-nav="password">Change password</a>
+      </nav>
+      <button id="logout" type="button" class="ghost">Log out</button>
+    </header>
+
+    <main class="content">
+      <section data-page="dashboard">
+        <div class="hero">
+          <p>Signed in as</p>
+          <h1 data-email></h1>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h2>One password, three apps</h2>
+            <p class="muted">Changing it here changes the sign-in for all of these.</p>
+            <ul class="apps"><li>DayFlow</li><li>SpaceMind</li><li>Dolled-Glow</li></ul>
+          </article>
+          <article class="card">
+            <h2>Password</h2>
+            <p class="muted">Set a new password for your account.</p>
+            <a class="primary button" href="#password">Change password</a>
+          </article>
+        </div>
+      </section>
+
+      <section data-page="password" hidden>
+        <div class="card narrow">
+          <h1>Change password</h1>
+          <p class="muted">For <strong data-email></strong>. KeyNest will sign you out, and your other apps will ask for the new password, usually within an hour.</p>
+          <div id="password-message" class="message" role="alert" hidden></div>
+          <form id="password-form" method="post" novalidate>
+            <input type="email" autocomplete="username" data-email-input hidden>
+            <label for="new-password">New password</label>
+            <div class="field">
+              <input id="new-password" type="password" autocomplete="new-password">
+              <button type="button" class="toggle" data-toggle="new-password" aria-pressed="false">Show</button>
+            </div>
+            <p class="hint">At least <span data-min-length></span> characters.</p>
+            <label for="confirm-password">Confirm new password</label>
+            <div class="field">
+              <input id="confirm-password" type="password" autocomplete="new-password">
+              <button type="button" class="toggle" data-toggle="confirm-password" aria-pressed="false">Show</button>
+            </div>
+            <button type="submit" class="primary">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"
+          integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
+          crossorigin="anonymous"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

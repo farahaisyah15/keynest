@@ -1,0 +1,9 @@
+{
+  "name": "keynest",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node --env-file=.env build.mjs && npx --yes serve dist -l 5173"
+  }
+}
